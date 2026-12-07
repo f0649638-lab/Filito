@@ -1,0 +1,3925 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>فیلیتو | تماشای آنلاین فیلم و سریال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #111111;
+      --bg-secondary: #191919;
+      --bg-card: #202020;
+      --bg-card-hover: #282828;
+      --text-primary: #ffffff;
+      --text-secondary: #aaaaaa;
+      --text-muted: #777777;
+      --accent: #f5c542;
+      --accent-hover: #ffd45e;
+      --accent-soft: rgba(245, 197, 66, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(245, 197, 66, 0.35);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.78);
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --header-height: 66px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 36px;
+      }
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--header-height);
+      background: rgba(17, 17, 17, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-fast);
+    }
+
+    .site-header.scrolled {
+      background: rgba(17, 17, 17, 0.97);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      padding: 4px 2px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5c542 0%, #d49b1a 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(245, 197, 66, 0.28);
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-logo:hover .brand-emblem {
+      transform: scale(1.05);
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name-fa {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-name-en {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), background var(--transition-fast);
+      min-height: 42px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .profile-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .profile-pill-btn:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .profile-avatar-mini {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e09f1f);
+      color: #111111;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .profile-label-text {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .profile-label-text {
+        display: inline;
+      }
+    }
+
+    .watchlist-badge-dot {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+    }
+
+    .watchlist-badge-dot.visible {
+      display: block;
+    }
+
+    /* Categories Mega Dropdown */
+    .categories-wrapper {
+      position: relative;
+    }
+
+    .categories-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 340px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      padding: 16px;
+      display: none;
+      z-index: 950;
+      animation: fadeSlideDown 0.2s ease;
+    }
+
+    .categories-dropdown.open {
+      display: block;
+    }
+
+    .dropdown-title {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .dropdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Mobile Categories Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      background: rgba(17, 17, 17, 0.98);
+      backdrop-filter: blur(16px);
+      z-index: 880;
+      padding: 20px;
+      overflow-y: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-bottom: 84px;
+    }
+
+    .mobile-menu-btn {
+      display: grid;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* ================= SEARCH OVERLAY ================= */
+    .search-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(12, 12, 12, 0.95);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      padding-top: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .search-panel.open {
+      display: flex;
+    }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-input-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      height: 50px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-search-btn {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .clear-search-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .search-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-block: 20px 80px;
+    }
+
+    .suggestions-title {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .suggestion-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .suggestion-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .suggestion-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .search-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .search-results-grid {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .empty-state-box svg {
+      margin: 0 auto 14px;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .empty-state-box h3 {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    /* ================= HERO SLIDER ================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .hero-section {
+        height: 560px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        height: 620px;
+      }
+    }
+
+    .hero-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transform: scale(1.03);
+      transition: transform 6s ease;
+      filter: brightness(0.76) contrast(1.08);
+    }
+
+    .hero-slide.active .hero-bg-img {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, #111111 4%, rgba(17, 17, 17, 0.72) 38%, rgba(17, 17, 17, 0.25) 100%),
+        linear-gradient(to left, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.55) 45%, rgba(17, 17, 17, 0.15) 100%);
+    }
+
+    .hero-content-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 58px;
+      z-index: 3;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content-wrap {
+        align-items: center;
+        padding-bottom: 24px;
+      }
+    }
+
+    .hero-content {
+      max-width: 600px;
+      animation: heroFadeUp 0.55s ease;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-exclusive {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #111111;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .badge-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.75rem;
+      }
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: #dedede;
+      margin-bottom: 22px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero-desc {
+        font-size: 1.04rem;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #111111;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.3);
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(245, 197, 66, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 768px) {
+      .hero-dots {
+        margin-inline: 0;
+      }
+    }
+
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: width var(--transition-smooth), background var(--transition-fast);
+      padding: 0;
+    }
+
+    .hero-dot.active {
+      width: 28px;
+      background: var(--accent);
+    }
+
+    .hero-arrows {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 768px) {
+      .hero-arrows {
+        display: flex;
+      }
+    }
+
+    .hero-arrow-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition-fast);
+    }
+
+    .hero-arrow-btn:hover {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+    }
+
+    /* ================= SECTIONS & CAROUSELS ================= */
+    .main-content {
+      padding-bottom: 64px;
+    }
+
+    .catalog-section {
+      padding-block: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      animation: fadeIn 0.45s ease;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-accent-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .section-subtitle {
+        display: inline;
+      }
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: none;
+      place-items: center;
+      transition: all var(--transition-fast);
+    }
+
+    @media (min-width: 768px) {
+      .carousel-arrow {
+        display: grid;
+      }
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .carousel-track {
+        gap: 18px;
+      }
+    }
+
+    /* ================= MOVIE CARDS (PORTRAIT & LANDSCAPE) ================= */
+    .movie-card {
+      flex: 0 0 144px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .movie-card {
+        flex: 0 0 168px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .movie-card {
+        flex: 0 0 186px;
+      }
+    }
+
+    .movie-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .movie-card.landscape {
+      flex: 0 0 265px;
+    }
+
+    @media (min-width: 640px) {
+      .movie-card.landscape {
+        flex: 0 0 320px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .movie-card.landscape {
+        flex: 0 0 360px;
+      }
+    }
+
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(155deg, #252525, #141414);
+      overflow: hidden;
+    }
+
+    .movie-card.landscape .poster-wrap {
+      aspect-ratio: 16 / 9;
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .movie-card:hover .poster-img {
+      transform: scale(1.07);
+    }
+
+    .poster-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.85) 0%, rgba(17, 17, 17, 0.12) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .card-badge-exclusive {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #111111;
+      font-size: 0.68rem;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .card-rating-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(17, 17, 17, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      z-index: 2;
+    }
+
+    .card-play-hover {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      background: rgba(17, 17, 17, 0.32);
+      transition: opacity var(--transition-fast);
+      z-index: 2;
+    }
+
+    .movie-card:hover .card-play-hover {
+      opacity: 1;
+    }
+
+    .card-play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111111;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.45);
+    }
+
+    .card-info {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .card-genre {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-year {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ================= GENRES GRID (SECTION I) ================= */
+    .genres-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .genres-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .genres-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .genre-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--bg-card) 0%, #171717 100%);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+      min-height: 68px;
+      text-align: right;
+    }
+
+    .genre-card:hover,
+    .genre-card.active {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.16) 0%, var(--bg-card) 100%);
+    }
+
+    .genre-card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .genre-card-count {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .genre-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(245, 197, 66, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= ACTIVE CATEGORY FILTER VIEW ================= */
+    .filtered-section {
+      display: none;
+      padding-block: 28px 40px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .filtered-section.visible {
+      display: block;
+    }
+
+    .filter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-accent);
+      margin-bottom: 22px;
+    }
+
+    .filter-title-wrap h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .filter-title-wrap p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .type-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .type-pill.active,
+    .type-pill:hover {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+    }
+
+    .filtered-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .filtered-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .filtered-grid .movie-card {
+      flex: unset;
+      width: 100%;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 40px 92px;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-block: 48px 36px;
+      }
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .footer-desc {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      max-width: 400px;
+    }
+
+    .footer-heading {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-link-btn {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      text-align: right;
+      padding: 3px 0;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--accent);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= MOBILE BOTTOM BAR ================= */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 890;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .bottom-nav-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ================= MODALS (DETAILS, PLAYER, PROFILE, INFO) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-modal);
+      animation: modalScaleIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-card.compact {
+      max-width: 560px;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
+    }
+
+    .detail-hero-banner {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    @media (min-width: 640px) {
+      .detail-hero-banner {
+        height: 250px;
+      }
+    }
+
+    .detail-hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.58) blur(1px);
+      transform: scale(1.04);
+    }
+
+    .detail-hero-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-secondary) 8%, rgba(25, 25, 25, 0.45) 60%, transparent 100%);
+    }
+
+    .detail-body {
+      position: relative;
+      margin-top: -86px;
+      padding: 0 20px 26px;
+    }
+
+    @media (min-width: 640px) {
+      .detail-body {
+        padding: 0 28px 30px;
+      }
+    }
+
+    .detail-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .detail-top-row {
+        flex-direction: row;
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    .detail-poster {
+      width: 145px;
+      aspect-ratio: 2 / 3;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+      background: var(--bg-card);
+    }
+
+    @media (min-width: 640px) {
+      .detail-poster {
+        width: 170px;
+      }
+    }
+
+    .detail-heading {
+      flex: 1;
+      padding-bottom: 4px;
+    }
+
+    .detail-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .detail-title {
+        font-size: 1.9rem;
+      }
+    }
+
+    .detail-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .detail-meta-pills {
+        justify-content: flex-start;
+      }
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .meta-pill.gold {
+      color: var(--accent);
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    .detail-desc {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #dddddd;
+      line-height: 1.8;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .detail-extra-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .detail-extra-panel.open {
+      display: block;
+    }
+
+    .extra-info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 640px) {
+      .extra-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .extra-info-item span {
+      color: var(--text-secondary);
+      margin-left: 6px;
+    }
+
+    .episodes-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .episode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .episode-row:hover {
+      border-color: var(--accent);
+    }
+
+    /* ================= DEMO PLAYER MODAL ================= */
+    .player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070707;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-backdrop-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+    }
+
+    .player-center-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .player-demo-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 197, 66, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .player-big-play {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #111111;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 28px rgba(245, 197, 66, 0.45);
+      transition: transform var(--transition-fast);
+    }
+
+    .player-big-play:hover {
+      transform: scale(1.08);
+    }
+
+    .player-controls-bar {
+      padding: 16px 20px 22px;
+      background: var(--bg-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 18%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s linear;
+    }
+
+    .player-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= PROFILE & INFO MODAL ================= */
+    .modal-inner-pad {
+      padding: 26px 22px;
+    }
+
+    .profile-header-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .profile-avatar-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #d69315);
+      color: #111111;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .profile-section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      color: var(--accent);
+    }
+
+    .watchlist-mini-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .watchlist-mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .watchlist-item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .watchlist-thumb {
+      width: 38px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .switch-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #3a3a3a;
+      position: relative;
+      transition: background var(--transition-fast);
+    }
+
+    .switch-btn.on {
+      background: var(--accent);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform var(--transition-fast);
+    }
+
+    .switch-btn.on .switch-knob {
+      transform: translateX(-20px);
+      background: #111111;
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 28px;
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalScaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-right">
+        <a href="#top" class="brand-logo" id="brandLogoBtn" aria-label="صفحه اصلی فیلیتو">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 4.8C7.5 3.9 8.5 3.4 9.25 3.88L19.6 10.6C20.3 11.05 20.3 12.08 19.6 12.53L9.25 19.25C8.5 19.73 7.5 19.2 7.5 18.3V4.8Z" fill="#111111"/>
+              <rect x="4" y="5" width="2.2" height="14" rx="1.1" fill="#111111"/>
+            </svg>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-name-fa">فیلیتو</span>
+            <span class="brand-name-en">FILITO</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="منوی اصلی">
+          <button type="button" class="nav-btn active" id="navHomeBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            <span>خانه</span>
+          </button>
+
+          <div class="categories-wrapper">
+            <button type="button" class="nav-btn" id="navCategoriesBtn" aria-expanded="false" aria-controls="categoriesDropdown">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>دسته‌بندی‌ها</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="categories-dropdown" id="categoriesDropdown" role="menu">
+              <div class="dropdown-title">انتخاب ژانر و دسته‌بندی</div>
+              <div class="dropdown-grid" id="dropdownGenreList"></div>
+            </div>
+          </div>
+
+          <button type="button" class="nav-btn" id="navSeriesShortcut">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m17 2-5 5-5-5"/></svg>
+            <span>سریال‌ها</span>
+          </button>
+
+          <button type="button" class="nav-btn" id="navMoviesShortcut">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 12h20"/></svg>
+            <span>فیلم‌ها</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="جستجوی فیلم و سریال">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileCategoriesToggle" aria-label="منوی دسته‌بندی‌ها" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+
+        <button type="button" class="profile-pill-btn" id="openProfileBtn" aria-label="پروفایل کاربری">
+          <span class="profile-avatar-mini">ف</span>
+          <span class="profile-label-text">حساب کاربری</span>
+          <span class="watchlist-badge-dot" id="watchlistHeaderDot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Categories Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <h2 class="section-title">دسته‌بندی ژانرها</h2>
+        <button type="button" class="btn-secondary" style="min-height:38px; padding:6px 14px;" id="closeMobileDrawerBtn">بستن</button>
+      </div>
+      <div class="mobile-drawer-grid" id="mobileDrawerGenreList"></div>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="جستجو در فیلیتو">
+    <div class="container" style="display:flex; flex-direction:column; height:100%;">
+      <div class="search-header">
+        <div class="search-input-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="نام فیلم، سریال، ژانر یا کارگردان را جستجو کنید..." autocomplete="off" />
+          <button type="button" class="clear-search-btn" id="clearSearchBtn">پاک کردن</button>
+        </div>
+        <button type="button" class="btn-secondary" style="min-height:50px;" id="closeSearchBtn">بستن</button>
+      </div>
+
+      <div class="search-body">
+        <div class="suggestions-title">پیشنهادهای پرجستجو</div>
+        <div class="suggestion-chips" id="searchSuggestionChips"></div>
+        <div class="suggestions-title" id="searchResultsHeading">نتایج جستجو</div>
+        <div id="searchResultsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. FEATURED HERO SLIDER -->
+  <main id="top">
+    <section class="hero-section" id="heroSection" aria-label="پیشنهادهای ویژه فیلیتو">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="container hero-controls">
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="اسلایدها"></div>
+        <div class="hero-arrows">
+          <button type="button" class="hero-arrow-btn" id="heroPrevBtn" aria-label="اسلاید قبلی">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="hero-arrow-btn" id="heroNextBtn" aria-label="اسلاید بعدی">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER RESULTS VIEW -->
+    <section class="filtered-section container" id="filteredSection" aria-live="polite">
+      <div class="filter-banner">
+        <div class="filter-title-wrap">
+          <h2 id="filteredHeading">نتایج دسته‌بندی</h2>
+          <p id="filteredSubheading">نمایش عناوین منطبق با انتخاب شما</p>
+        </div>
+        <div class="filter-controls">
+          <button type="button" class="type-pill active" data-type="all">همه</button>
+          <button type="button" class="type-pill" data-type="movie">فیلم‌ها</button>
+          <button type="button" class="type-pill" data-type="series">سریال‌ها</button>
+          <button type="button" class="btn-primary" style="min-height:40px; padding:8px 16px;" id="resetFilterBtn">بازگشت به همه محتواها</button>
+        </div>
+      </div>
+      <div class="filtered-grid" id="filteredGrid"></div>
+    </section>
+
+    <!-- HOMEPAGE CAROUSEL SECTIONS (C through K) -->
+    <div class="main-content" id="homeSections">
+
+      <!-- C. برگزیده‌ها -->
+      <section class="catalog-section container" id="section-featured">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">برگزیده‌ها</h2>
+            <span class="section-subtitle">منتخب بهترین فیلم‌ها و سریال‌های فیلیتو</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-featured" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-featured" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-featured"></div>
+      </section>
+
+      <!-- D. سریال‌های ویژه و پرطرفدار -->
+      <section class="catalog-section container" id="section-popular-series">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">سریال‌های ویژه و پرطرفدار</h2>
+            <span class="section-subtitle">تماشای پرمخاطب‌ترین سریال‌های روز با کیفیت سینمایی</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-popular-series" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-popular-series" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-popular-series"></div>
+      </section>
+
+      <!-- E. گزینه‌های ویژه -->
+      <section class="catalog-section container" id="section-special-picks">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">گزینه‌های ویژه</h2>
+            <span class="section-subtitle">پیشنهاد سردبیر فیلیتو برای تماشای امشب</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-special-picks" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-special-picks" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-special-picks"></div>
+      </section>
+
+      <!-- F. سریال‌های ایرانی -->
+      <section class="catalog-section container" id="section-iranian-series">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">سریال‌های ایرانی</h2>
+            <span class="section-subtitle">آثار شاخص نمایش خانگی و تولیدات ایرانی</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-iranian-series" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-iranian-series" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-iranian-series"></div>
+      </section>
+
+      <!-- G. سریال‌های اختصاصی فیلیتو -->
+      <section class="catalog-section container" id="section-exclusive-series">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">سریال‌های اختصاصی فیلیتو</h2>
+            <span class="section-subtitle">تولیدات انحصاری و پخش اول در فیلیتو</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-exclusive-series" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-exclusive-series" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-exclusive-series"></div>
+      </section>
+
+      <!-- H. فیلم‌های اختصاصی فیلیتو -->
+      <section class="catalog-section container" id="section-exclusive-movies">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">فیلم‌های اختصاصی فیلیتو</h2>
+            <span class="section-subtitle">اکران آنلاین فیلم‌های ویژه با دوبله و زیرنویس اختصاصی</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-exclusive-movies" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-exclusive-movies" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-exclusive-movies"></div>
+      </section>
+
+      <!-- I. ژانرهای محبوب -->
+      <section class="catalog-section container" id="section-genres">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">ژانرهای محبوب</h2>
+            <span class="section-subtitle">مرور فیلم‌ها و سریال‌ها بر اساس سبک مورد علاقه شما</span>
+          </div>
+        </div>
+        <div class="genres-grid" id="genresGrid"></div>
+      </section>
+
+      <!-- J. جدیدترین فیلم‌ها -->
+      <section class="catalog-section container" id="section-newest-movies">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">جدیدترین فیلم‌ها</h2>
+            <span class="section-subtitle">تازه‌ترین فیلم‌های اضافه‌شده به کتابخانه فیلیتو</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-newest-movies" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-newest-movies" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-newest-movies"></div>
+      </section>
+
+      <!-- K. جدیدترین سریال‌ها -->
+      <section class="catalog-section container" id="section-newest-series">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-accent-bar"></span>
+            <h2 class="section-title">جدیدترین سریال‌ها</h2>
+            <span class="section-subtitle">قسمت‌های جدید و فصل‌های تازه سریال‌ها</span>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" class="carousel-arrow" data-scroll="track-newest-series" data-dir="prev" aria-label="قبلی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" data-scroll="track-newest-series" data-dir="next" aria-label="بعدی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="carousel-track" id="track-newest-series"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- L. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-logo" aria-label="لوگوی فیلیتو">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M7.5 4.8C7.5 3.9 8.5 3.4 9.25 3.88L19.6 10.6C20.3 11.05 20.3 12.08 19.6 12.53L9.25 19.25C8.5 19.73 7.5 19.2 7.5 18.3V4.8Z" fill="#111111"/>
+                <rect x="4" y="5" width="2.2" height="14" rx="1.1" fill="#111111"/>
+              </svg>
+            </div>
+            <div class="brand-text-group">
+              <span class="brand-name-fa">فیلیتو</span>
+              <span class="brand-name-en">FILITO</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            فیلیتو (FILITO) پلتفرم مدرن تماشای آنلاین فیلم و سریال با آرشیوی منتخب از آثار سینمایی ایران و جهان، کیفیت پخش بالا و رابط کاربری اختصاصی.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">دسترسی سریع و راهنما</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-info="about">درباره فیلیتو</button></li>
+            <li><button type="button" class="footer-link-btn" data-info="contact">تماس با ما</button></li>
+            <li><button type="button" class="footer-link-btn" data-info="support">پشتیبانی</button></li>
+            <li><button type="button" class="footer-link-btn" data-info="terms">قوانین و مقررات</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">شبکه‌های اجتماعی</h3>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
+            تازه‌ترین اخبار اکران‌های فیلیتو را دنبال کنید:
+          </p>
+          <div class="social-row">
+            <button type="button" class="social-btn" data-social="اینستاگرام" aria-label="اینستاگرام فیلیتو">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" class="social-btn" data-social="تلگرام" aria-label="تلگرام فیلیتو">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-9.5 18-3.5-7-7-3.5L22 3z"/></svg>
+            </button>
+            <button type="button" class="social-btn" data-social="آپارات" aria-label="آپارات فیلیتو">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" class="social-btn" data-social="یوتیوب" aria-label="یوتیوب فیلیتو">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ۱۴۰۳ فیلیتو (FILITO) — تمامی حقوق محفوظ است.</span>
+        <span>نسخه نمایشی رابط کاربری وب‌سایت پخش آنلاین (بدون اتصال به سرور)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="ناوبری موبایل">
+    <button type="button" class="bottom-nav-item active" id="mobileNavHome">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>خانه</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobileNavCategories">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>دسته‌بندی</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobileNavSearch">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>جستجو</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobileNavProfile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+      <span>پروفایل</span>
+    </button>
+  </nav>
+
+  <!-- MOVIE DETAILS MODAL -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="closeDetailsModalBtn" aria-label="بستن پنجره جزئیات">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="detail-hero-banner">
+        <img id="detailBackdropImg" src="" alt="" />
+        <div class="detail-hero-fade"></div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-top-row">
+          <img id="detailPosterImg" class="detail-poster" src="" alt="" />
+          <div class="detail-heading">
+            <div id="detailExclusiveWrap" style="margin-bottom:8px;"></div>
+            <h2 class="detail-title" id="detailTitle"></h2>
+            <div class="detail-meta-pills" id="detailMetaPills"></div>
+          </div>
+        </div>
+
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <div class="detail-actions">
+          <button type="button" class="btn-primary" id="detailWatchBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span>پخش آنلاین</span>
+          </button>
+          <button type="button" class="btn-secondary" id="detailMoreInfoBtn" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>مشاهده اطلاعات</span>
+          </button>
+          <button type="button" class="btn-secondary" id="detailBookmarkBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="detailBookmarkText">افزودن به لیست تماشا</span>
+          </button>
+          <button type="button" class="btn-secondary" id="detailCloseTextBtn">بستن</button>
+        </div>
+
+        <div class="detail-extra-panel" id="detailExtraPanel">
+          <div class="extra-info-grid" id="detailExtraGrid"></div>
+          <div class="episodes-list" id="detailEpisodesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO STREAMING PLAYER MODAL -->
+  <div class="modal-backdrop" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="closePlayerModalBtn" aria-label="بستن پخش‌کننده">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="player-stage">
+        <img id="playerStageImg" class="player-backdrop-img" src="" alt="" />
+        <div class="player-center-overlay">
+          <span class="player-demo-tag">پیش‌نمایش شبیه‌سازی‌شده پخش (نسخه دمو)</span>
+          <button type="button" class="player-big-play" id="playerTogglePlayBtn" aria-label="پخش یا توقف">
+            <svg id="playerPlayIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+          </button>
+          <h3 id="playerModalTitle" style="font-size:1.25rem; font-weight:800;"></h3>
+          <p id="playerStatusText" style="font-size:0.84rem; color:#cccccc; margin-top:4px;">برای شروع پخش نمایشی روی دکمه پخش کلیک کنید</p>
+        </div>
+      </div>
+      <div class="player-controls-bar">
+        <div class="progress-track" id="playerProgressTrack" role="slider" aria-label="نوار پیشرفت پخش" tabindex="0">
+          <div class="progress-fill" id="playerProgressFill"></div>
+        </div>
+        <div class="player-bar-row">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="playerTimeDisplay">۰۰:۰۰ / ۰۱:۵۴:۰۰</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="type-pill active" id="playerQualityBtn">کیفیت: ۱۰۸۰p</button>
+            <button type="button" class="type-pill" id="playerSubtitleBtn">زیرنویس فارسی: روشن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card compact">
+      <button type="button" class="modal-close-btn" id="closeProfileModalBtn" aria-label="بستن پروفایل">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-inner-pad">
+        <h2 id="profileModalTitle" style="font-size:1.25rem; font-weight:800; margin-bottom:14px;">پروفایل کاربری فیلیتو</h2>
+
+        <div class="profile-header-card">
+          <div class="profile-avatar-lg">ف</div>
+          <div>
+            <div style="font-weight:800; font-size:1.05rem;">کاربر مهمان فیلیتو</div>
+            <div style="font-size:0.82rem; color:var(--accent); margin-top:2px;">اشتراک طلایی نمایشی • فعال (نسخه دمو)</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">تنظیمات و لیست تماشا به صورت محلی روی مرورگر شما ذخیره می‌شود.</div>
+          </div>
+        </div>
+
+        <div class="profile-section-title">لیست تماشای من</div>
+        <div class="watchlist-mini-list" id="profileWatchlistContainer"></div>
+
+        <div class="profile-section-title">تنظیمات پخش نمایشی</div>
+        <div class="toggle-row">
+          <span>پخش خودکار اسلایدر صفحه اصلی</span>
+          <button type="button" class="switch-btn on" id="toggleAutoSliderBtn" aria-pressed="true"><span class="switch-knob"></span></button>
+        </div>
+        <div class="toggle-row">
+          <span>نمایش زیرنویس فارسی به صورت پیش‌فرض</span>
+          <button type="button" class="switch-btn on" id="toggleDefaultSubBtn" aria-pressed="true"><span class="switch-knob"></span></button>
+        </div>
+
+        <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" id="closeProfileFooterBtn">بستن پنجره</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER INFO MODAL -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card compact">
+      <button type="button" class="modal-close-btn" id="closeInfoModalBtn" aria-label="بستن">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-inner-pad">
+        <h2 id="infoModalTitle" style="font-size:1.25rem; font-weight:800; color:var(--accent); margin-bottom:12px;"></h2>
+        <div id="infoModalContent" style="font-size:0.93rem; color:#dddddd; line-height:1.85;"></div>
+        <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-primary" style="min-height:42px;" id="closeInfoFooterBtn">متوجه شدم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= RELIABLE FALLBACK POSTER GENERATOR ================= */
+      function escapeXml(str) {
+        return String(str).replace(/[<>&'"]/g, function (c) {
+          return { '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c];
+        });
+      }
+
+      const PALETTES = [
+        ['#1b2238', '#3e2c4a', '#f5c542'],
+        ['#261419', '#4a1c24', '#f5c542'],
+        ['#0f2422', '#1b423c', '#f5c542'],
+        ['#1e192b', '#3a2a54', '#f5c542'],
+        ['#241d15', '#4a3823', '#f5c542'],
+        ['#13222e', '#1f3f57', '#f5c542']
+      ];
+
+      function buildFallbackSvg(item, isWide) {
+        const pal = PALETTES[item.id % PALETTES.length];
+        const w = isWide ? 960 : 400;
+        const h = isWide ? 540 : 600;
+        const title = escapeXml(item.title);
+        const genre = escapeXml(item.genre);
+        const year = escapeXml(item.year);
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+          `<defs>` +
+          `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+          `<stop offset="0%" stop-color="${pal[0]}"/>` +
+          `<stop offset="60%" stop-color="${pal[1]}"/>` +
+          `<stop offset="100%" stop-color="#111111"/>` +
+          `</linearGradient>` +
+          `<radialGradient id="glow" cx="50%" cy="35%" r="55%">` +
+          `<stop offset="0%" stop-color="${pal[2]}" stop-opacity="0.28"/>` +
+          `<stop offset="100%" stop-color="#111111" stop-opacity="0"/>` +
+          `</radialGradient>` +
+          `</defs>` +
+          `<rect width="${w}" height="${h}" fill="url(#g)"/>` +
+          `<rect width="${w}" height="${h}" fill="url(#glow)"/>` +
+          `<circle cx="${w * 0.5}" cy="${h * 0.36}" r="${isWide ? 90 : 72}" fill="none" stroke="${pal[2]}" stroke-opacity="0.35" stroke-width="2"/>` +
+          `<polygon points="${w * 0.48},${h * 0.31} ${w * 0.54},${h * 0.36} ${w * 0.48},${h * 0.41}" fill="${pal[2]}" fill-opacity="0.75"/>` +
+          `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" fill="#ffffff" font-family="Tahoma, sans-serif" font-weight="bold" font-size="${isWide ? 34 : 24}">${title}</text>` +
+          `<text x="${w / 2}" y="${h * 0.81}" text-anchor="middle" fill="#f5c542" font-family="Tahoma, sans-serif" font-size="${isWide ? 20 : 15}">${genre} • ${year}</text>` +
+          `</svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      /* ================= COMPLETE PERSIAN STREAMING CATALOG ================= */
+      const GENRES = [
+        { name: 'اکشن', icon: 'bolt' },
+        { name: 'کمدی', icon: 'smile' },
+        { name: 'درام', icon: 'mask' },
+        { name: 'عاشقانه', icon: 'heart' },
+        { name: 'ترسناک', icon: 'moon' },
+        { name: 'معمایی', icon: 'search' },
+        { name: 'خانوادگی', icon: 'home' },
+        { name: 'علمی تخیلی', icon: 'spark' },
+        { name: 'تاریخی', icon: 'crown' },
+        { name: 'ماجراجویی', icon: 'compass' }
+      ];
+
+      const CATALOG = [
+        {
+          id: 1,
+          title: 'سایه‌بان تهران',
+          type: 'series',
+          genre: 'معمایی',
+          genres: ['معمایی', 'درام'],
+          year: '۱۴۰۳',
+          duration: '۲ فصل • ۱۶ قسمت',
+          rating: '۹.۲',
+          exclusive: true,
+          iranian: true,
+          director: 'بهرام توکلی',
+          cast: 'پیمان معادی، هدی زین‌العابدین، نوید محمدزاده',
+          country: 'ایران',
+          age: '+۱۵',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p01/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b01/1440/760',
+          description: 'در دل شب‌های بارانی تهران، یک معمار جوان هنگام بازسازی عمارتی قدیمی به اسناد و نوارهایی برمی‌خورد که پرده از ناپدید شدن برادرش در دهه هفتاد برمی‌دارد.',
+          sections: ['hero', 'featured', 'popularSeries', 'iranianSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: ردپا در باران', 'قسمت ۲: عمارت شماره هفت', 'قسمت ۳: نوار گمشده', 'قسمت ۴: سایه‌های قدیمی']
+        },
+        {
+          id: 2,
+          title: 'آخرین قطار کویر',
+          type: 'movie',
+          genre: 'اکشن',
+          genres: ['اکشن', 'ماجراجویی'],
+          year: '۱۴۰۳',
+          duration: '۲ ساعت و ۸ دقیقه',
+          rating: '۸.۸',
+          exclusive: true,
+          iranian: true,
+          director: 'نرگس آبیار',
+          cast: 'امیر جدیدی، فرهاد اصلانی، سارا بهرامی',
+          country: 'ایران',
+          age: '+۱۵',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p02/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b02/1440/760',
+          description: 'گروهی از نیروهای امداد و امنیت در طوفان شن کویر لوت باید قطار باری متوقف‌شده‌ای را پیش از طلوع آفتاب و رسیدن تعقیب‌کنندگان به ایستگاه امن برسانند.',
+          sections: ['hero', 'featured', 'specialPicks', 'exclusiveMovies', 'newestMovies']
+        },
+        {
+          id: 3,
+          title: 'پشت پرده شب',
+          type: 'series',
+          genre: 'درام',
+          genres: ['درام', 'معمایی'],
+          year: '۱۴۰۲',
+          duration: '۳ فصل • ۲۴ قسمت',
+          rating: '۸.۹',
+          exclusive: true,
+          iranian: true,
+          director: 'هومن سیدی',
+          cast: 'محسن تنابنده، طناز طباطبایی، بابک کریمی',
+          country: 'ایران',
+          age: '+۱۶',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p03/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b03/1440/760',
+          description: 'پشت درهای بسته یک خانواده سرشناس در شمال شهر، وصیت‌نامه‌ای غیرمنتظره رقابتی پنهان را میان فرزندان شعله‌ور می‌کند و اسرار سال‌ها سکوت فاش می‌شود.',
+          sections: ['hero', 'popularSeries', 'iranianSeries', 'exclusiveSeries'],
+          episodes: ['قسمت ۱: وصیت‌نامه', 'قسمت ۲: شب مهمانی', 'قسمت ۳: اعتراف نیمه‌شب']
+        },
+        {
+          id: 4,
+          title: 'افق بی‌نهایت',
+          type: 'movie',
+          genre: 'علمی تخیلی',
+          genres: ['علمی تخیلی', 'ماجراجویی'],
+          year: '۱۴۰۳',
+          duration: '۲ ساعت و ۲۴ دقیقه',
+          rating: '۸.۷',
+          exclusive: false,
+          iranian: false,
+          director: 'دنیس ویلنوو',
+          cast: 'تیموتی شالامه، ربکا فرگوسن، اسکار آیزاک',
+          country: 'آمریکا / کانادا',
+          age: '+۱۳',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p04/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b04/1440/760',
+          description: 'پس از دریافت سیگنالی منظم از فراسوی مدار زحل، تیمی بین‌المللی از پژوهشگران سوار بر سفینه «امید» عازم سفری می‌شوند که درک بشر از زمان را دگرگون می‌کند.',
+          sections: ['hero', 'featured', 'specialPicks', 'newestMovies']
+        },
+        {
+          id: 5,
+          title: 'شب‌های شیراز',
+          type: 'series',
+          genre: 'عاشقانه',
+          genres: ['عاشقانه', 'تاریخی', 'درام'],
+          year: '۱۴۰۳',
+          duration: '۱ فصل • ۱۴ قسمت',
+          rating: '۹.۰',
+          exclusive: true,
+          iranian: true,
+          director: 'کمال تبریزی',
+          cast: 'پارسا پیروزفر، پری‌ناز ایزدیار، علی نصیریان',
+          country: 'ایران',
+          age: '+۱۲',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p05/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b05/1440/760',
+          description: 'در روزگار پرآشوب اواخر دوره قاجار، عشق میان خطاطی جوان و دختر یکی از رجال نامدار شیراز در میانه توطئه‌های سیاسی به بوته آزمایش گذاشته می‌شود.',
+          sections: ['hero', 'featured', 'popularSeries', 'iranianSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: باغ نارنجستان', 'قسمت ۲: نامه بی‌امضا', 'قسمت ۳: کاروان سحر']
+        },
+        {
+          id: 6,
+          title: 'عمارت خاموش',
+          type: 'movie',
+          genre: 'ترسناک',
+          genres: ['ترسناک', 'معمایی'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۵۲ دقیقه',
+          rating: '۸.۳',
+          exclusive: true,
+          iranian: false,
+          director: 'مایک فلنگن',
+          cast: 'ویکتوریا پدرتی، کارلا گوجینو، هنری توماس',
+          country: 'انگلستان',
+          age: '+۱۸',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p06/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b06/1440/760',
+          description: 'نویسنده‌ای جوان برای تکمیل رمان تازه‌اش زمستان را در ویلایی مهجور در دل جنگل می‌گذراند، اما صداهای نیمه‌شب و آینه‌های قدیمی حقیقتی هولناک را زنده می‌کنند.',
+          sections: ['hero', 'exclusiveMovies', 'newestMovies']
+        },
+        {
+          id: 7,
+          title: 'مهمان ناخوانده',
+          type: 'movie',
+          genre: 'کمدی',
+          genres: ['کمدی', 'خانوادگی'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۴۵ دقیقه',
+          rating: '۸.۴',
+          exclusive: true,
+          iranian: true,
+          director: 'رامبد جوان',
+          cast: 'رضا عطاران، ژاله صامتی، پژمان جمشیدی',
+          country: 'ایران',
+          age: '+۱۲',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p07/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b07/1440/760',
+          description: 'در آستانه شب عید، داماد جدید خانواده به جای بردن بسته هدیه، چمدان همسایه مرموزشان را اشتباهی با خود به سفر شمال می‌برد و ماجراهای خنده‌داری رقم می‌خورد.',
+          sections: ['featured', 'specialPicks', 'exclusiveMovies', 'newestMovies']
+        },
+        {
+          id: 8,
+          title: 'تاج و شمشیر',
+          type: 'series',
+          genre: 'تاریخی',
+          genres: ['تاریخی', 'اکشن', 'درام'],
+          year: '۱۴۰۲',
+          duration: '۲ فصل • ۲۰ قسمت',
+          rating: '۹.۱',
+          exclusive: false,
+          iranian: false,
+          director: 'ریدلی اسکات',
+          cast: 'پدرو پاسکال، اوا گرین، مدس میکلسن',
+          country: 'اسپانیا / انگلستان',
+          age: '+۱۶',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p08/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b08/1440/760',
+          description: 'روایتی حماسی از سقوط و صعود سلسله‌های کهن در مرزهای مدیترانه، جایی که وفاداری، دیپلماسی و نبردهای سرنوشت‌ساز تاریخ یک قاره را تغییر می‌دهند.',
+          sections: ['popularSeries', 'specialPicks', 'newestSeries'],
+          episodes: ['قسمت ۱: سوگند دربار', 'قسمت ۲: تنگه آتش', 'قسمت ۳: تاج‌گذاری']
+        },
+        {
+          id: 9,
+          title: 'مسیر باریک',
+          type: 'series',
+          genre: 'اکشن',
+          genres: ['اکشن', 'معمایی'],
+          year: '۱۴۰۳',
+          duration: '۱ فصل • ۱۲ قسمت',
+          rating: '۸.۶',
+          exclusive: true,
+          iranian: true,
+          director: 'سعید روستایی',
+          cast: 'امیرحسین فتحی، نازنین بیاتی، شهاب حسینی',
+          country: 'ایران',
+          age: '+۱۶',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p09/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b09/1440/760',
+          description: 'یک کارآگاه بازنشسته پس از سرقت هوشمندانه از موزه جواهرات، در مسابقه‌ای نفس‌گیر با زمان وارد شبکه پیچیده‌ای در جاده‌های مرزی می‌شود.',
+          sections: ['popularSeries', 'iranianSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: سرقت در نیمه‌شب', 'قسمت ۲: گذرگاه مرزی', 'قسمت ۳: بازی دوطرفه']
+        },
+        {
+          id: 10,
+          title: 'خانه پدری ما',
+          type: 'series',
+          genre: 'خانوادگی',
+          genres: ['خانوادگی', 'درام', 'کمدی'],
+          year: '۱۴۰۲',
+          duration: '۱ فصل • ۱۸ قسمت',
+          rating: '۸.۵',
+          exclusive: false,
+          iranian: true,
+          director: 'مازیار میری',
+          cast: 'گلاب آدینه، مهران احمدی، شبنم مقدمی',
+          country: 'ایران',
+          age: 'همه سنین',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p10/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b10/1440/760',
+          description: 'سه نسل از یک خانواده پرجمعیت پس از سال‌ها دوری ناگزیر می‌شوند به مدت یک تابستان در باغ قدیمی مادربزرگ کنار هم زندگی کنند.',
+          sections: ['iranianSeries', 'specialPicks'],
+          episodes: ['قسمت ۱: بازگشت به باغ', 'قسمت ۲: آشپزخانه شلوغ', 'قسمت ۳: عکس دسته‌جمعی']
+        },
+        {
+          id: 11,
+          title: 'شهر شیشه‌ای',
+          type: 'movie',
+          genre: 'علمی تخیلی',
+          genres: ['علمی تخیلی', 'معمایی'],
+          year: '۱۴۰۲',
+          duration: '۲ ساعت و ۴ دقیقه',
+          rating: '۸.۶',
+          exclusive: true,
+          iranian: false,
+          director: 'الکس گارلند',
+          cast: 'آنا د آرماس، دیو پتل، فلورنس پیو',
+          country: 'آمریکا',
+          age: '+۱۴',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p11/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b11/1440/760',
+          description: 'در کلان‌شهری آینده‌نگر که حافظه انسان‌ها در آرشیوهای ابری ذخیره می‌شود، یک بازرس متوجه حذف شدن کامل یک روز از تاریخ شهر می‌شود.',
+          sections: ['featured', 'exclusiveMovies', 'specialPicks']
+        },
+        {
+          id: 12,
+          title: 'پرواز از جزیره مرجان',
+          type: 'movie',
+          genre: 'ماجراجویی',
+          genres: ['ماجراجویی', 'اکشن'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۵۸ دقیقه',
+          rating: '۸.۲',
+          exclusive: false,
+          iranian: true,
+          director: 'بهرام بهرامیان',
+          cast: 'بهرام رادان، حامد بهداد، الناز شاکردوست',
+          country: 'ایران',
+          age: '+۱۳',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p12/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b12/1440/760',
+          description: 'دو باستان‌شناس دریایی هنگام غواصی در آب‌های خلیج فارس به کشتی غرق‌شده‌ای برمی‌خورند که نقشه گنجی تاریخی را در خود پنهان کرده است.',
+          sections: ['featured', 'newestMovies']
+        },
+        {
+          id: 13,
+          title: 'خنده در طبقه دهم',
+          type: 'series',
+          genre: 'کمدی',
+          genres: ['کمدی', 'خانوادگی'],
+          year: '۱۴۰۳',
+          duration: '۲ فصل • ۲۰ قسمت',
+          rating: '۸.۷',
+          exclusive: true,
+          iranian: true,
+          director: 'سروش صحت',
+          cast: 'جواد عزتی، هوتن شکیبا، بهاره رهنما',
+          country: 'ایران',
+          age: 'همه سنین',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p13/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b13/1440/760',
+          description: 'ساکنان عجیب و دوست‌داشتنی یک برج مسکونی برای جلوگیری از تخریب ساختمانشان، دست به راه‌اندازی یک استارتاپ غیرمنتظره در لابی برج می‌زنند.',
+          sections: ['iranianSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: جلسه هیئت مدیره', 'قسمت ۲: آسانسور خراب', 'قسمت ۳: جشن همسایه‌ها']
+        },
+        {
+          id: 14,
+          title: 'نامه آخر پاییز',
+          type: 'movie',
+          genre: 'عاشقانه',
+          genres: ['عاشقانه', 'درام'],
+          year: '۱۴۰۲',
+          duration: '۱ ساعت و ۴۸ دقیقه',
+          rating: '۸.۸',
+          exclusive: true,
+          iranian: true,
+          director: 'اصغر فرهادی',
+          cast: 'شهاب حسینی، ترانه علیدوستی، لیلا حاتمی',
+          country: 'ایران',
+          age: '+۱۲',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p14/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b14/1440/760',
+          description: 'پیدا شدن یک دفترچه خاطرات در کتاب‌فروشی قدیمی خیابان انقلاب، دو غریبه را در پاییز بارانی شهر به دنبال صاحبان نامه‌های ناتمام به هم پیوند می‌دهد.',
+          sections: ['featured', 'exclusiveMovies', 'specialPicks']
+        },
+        {
+          id: 15,
+          title: 'مه در جاده چالوس',
+          type: 'movie',
+          genre: 'معمایی',
+          genres: ['معمایی', 'ترسناک'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۴۴ دقیقه',
+          rating: '۸.۱',
+          exclusive: false,
+          iranian: true,
+          director: 'شهرام مکری',
+          cast: 'بابک حمیدیان، سحر دولتشاهی، صابر ابر',
+          country: 'ایران',
+          age: '+۱۶',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p15/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b15/1440/760',
+          description: 'مسافران یک اتوبوس شبانه پس از ریزش کوه در تونلی مه‌آلود گیر می‌افتند و خیلی زود درمی‌یابند یکی از مسافران آن کسی نیست که ادعا می‌کند.',
+          sections: ['newestMovies', 'specialPicks']
+        },
+        {
+          id: 16,
+          title: 'پادشاهی شن‌ها',
+          type: 'movie',
+          genre: 'تاریخی',
+          genres: ['تاریخی', 'ماجراجویی'],
+          year: '۱۴۰۱',
+          duration: '۲ ساعت و ۱۸ دقیقه',
+          rating: '۸.۵',
+          exclusive: true,
+          iranian: false,
+          director: 'رابرت اگرز',
+          cast: 'آلفونسو کوارون، اسکار آیزاک، ویکتوریا هیل',
+          country: 'ایتالیا / فرانسه',
+          age: '+۱۵',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p16/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b16/1440/760',
+          description: 'کاروان بازرگانان جاده ابریشم در میانه نبردهای باستانی برای حفظ نقشه‌های نجومی کهن، سفری پرخطر را از فلات ایران تا دریای مدیترانه طی می‌کنند.',
+          sections: ['exclusiveMovies', 'featured']
+        },
+        {
+          id: 17,
+          title: 'رادیو بامداد',
+          type: 'series',
+          genre: 'درام',
+          genres: ['درام', 'عاشقانه'],
+          year: '۱۴۰۳',
+          duration: '۱ فصل • ۱۰ قسمت',
+          rating: '۸.۹',
+          exclusive: true,
+          iranian: true,
+          director: 'پیمان معادی',
+          cast: 'محسن تنابنده، آزاده صمدی، مصطفی زمانی',
+          country: 'ایران',
+          age: '+۱۳',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p17/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b17/1440/760',
+          description: 'داستان گوینده‌ای شبانگاهی که هر شب صدای شنوندگان تنها را در پایتخت می‌شنود تا اینکه تماسی غیرمنتظره مسیر زندگی شخصی خودش را زیر و رو می‌کند.',
+          sections: ['iranianSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: موج ۸۸', 'قسمت ۲: تماس ساعت دو', 'قسمت ۳: استودیوی خاموش']
+        },
+        {
+          id: 18,
+          title: 'مدار صفر',
+          type: 'series',
+          genre: 'علمی تخیلی',
+          genres: ['علمی تخیلی', 'اکشن'],
+          year: '۱۴۰۳',
+          duration: '۲ فصل • ۱۶ قسمت',
+          rating: '۸.۸',
+          exclusive: true,
+          iranian: false,
+          director: 'جاناتان نولان',
+          cast: 'ایوان ریچل وود، جفری رایت، الا پورنل',
+          country: 'آمریکا',
+          age: '+۱۶',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p18/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b18/1440/760',
+          description: 'در ایستگاه تحقیقاتی قطب جنوب، شکافی زمانی باعث تلاقی دو دنیای موازی می‌شود و مهندسان پایگاه تنها ۷۲ ساعت برای بستن دروازه زمان فرصت دارند.',
+          sections: ['popularSeries', 'exclusiveSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: یخ‌های آبی', 'قسمت ۲: انعکاس زمان', 'قسمت ۳: ساعت شنی']
+        },
+        {
+          id: 19,
+          title: 'کلبه جنگلی',
+          type: 'series',
+          genre: 'ترسناک',
+          genres: ['ترسناک', 'معمایی'],
+          year: '۱۴۰۲',
+          duration: '۱ فصل • ۸ قسمت',
+          rating: '۸.۴',
+          exclusive: false,
+          iranian: true,
+          director: 'پدرام پورامیری',
+          cast: 'باران کوثری، فرشته حسینی، امیر آقایی',
+          country: 'ایران',
+          age: '+۱۸',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p19/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b19/1440/760',
+          description: 'گروهی از مستندسازان جوان برای ثبت افسانه‌های محلی وارد روستایی مه‌گرفته در ارتفاعات گیلان می‌شوند و با پدیده‌ای مرموز روبرو می‌شوند.',
+          sections: ['iranianSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: مه سنگین', 'قسمت ۲: دوربین گمشده', 'قسمت ۳: جاده برگشت']
+        },
+        {
+          id: 20,
+          title: 'سفر به سرزمین بادها',
+          type: 'movie',
+          genre: 'خانوادگی',
+          genres: ['خانوادگی', 'ماجراجویی'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۳۸ دقیقه',
+          rating: '۸.۶',
+          exclusive: true,
+          iranian: true,
+          director: 'مجید مجیدی',
+          cast: 'مهدی هاشمی، رویا تیموریان، علیرضا کمالی',
+          country: 'ایران',
+          age: 'همه سنین',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p20/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b20/1440/760',
+          description: 'پسربچه‌ای خیال‌پرداز همراه پدربزرگش سفری جاده‌ای را برای پیدا کردن آسیاب‌بادی افسانه‌ای در شرق ایران آغاز می‌کند و معنای واقعی خانواده را کشف می‌کند.',
+          sections: ['exclusiveMovies', 'newestMovies', 'specialPicks']
+        },
+        {
+          id: 21,
+          title: 'کافه فیروزه',
+          type: 'series',
+          genre: 'عاشقانه',
+          genres: ['عاشقانه', 'کمدی'],
+          year: '۱۴۰۲',
+          duration: '۲ فصل • ۲۲ قسمت',
+          rating: '۸.۳',
+          exclusive: false,
+          iranian: true,
+          director: 'آیدا پناهنده',
+          cast: 'سحر دولتشاهی، محسن کیایی، ویشکا آسایش',
+          country: 'ایران',
+          age: '+۱۲',
+          quality: '۱۰۸۰p Full HD',
+          poster: 'https://picsum.photos/seed/filito_p21/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b21/1440/760',
+          description: 'در کافه‌ای دنج در قلب محله‌ای قدیمی، دو رقیب سرسخت مجبور می‌شوند برای نجات ملک از فروش، مدیریت کافه را به طور مشترک بر عهده بگیرند.',
+          sections: ['iranianSeries', 'specialPicks'],
+          episodes: ['قسمت ۱: افتتاحیه', 'قسمت ۲: دستور پخت پنهان', 'قسمت ۳: شب بارانی']
+        },
+        {
+          id: 22,
+          title: 'شکارچی سایه‌ها',
+          type: 'movie',
+          genre: 'اکشن',
+          genres: ['اکشن', 'معمایی'],
+          year: '۱۴۰۲',
+          duration: '۲ ساعت و ۲ دقیقه',
+          rating: '۸.۵',
+          exclusive: false,
+          iranian: false,
+          director: 'چاد استاهلسکی',
+          cast: 'کیانو ریوز، ادریس البا، چارلیز ترون',
+          country: 'آمریکا / آلمان',
+          age: '+۱۶',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p22/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b22/1440/760',
+          description: 'مامور سابق اطلاعاتی برای نجات دختر ربوده‌شده‌اش وارد شهری زیرزمینی می‌شود که هیچ قانونی در آن حاکم نیست.',
+          sections: ['newestMovies', 'featured']
+        },
+        {
+          id: 23,
+          title: 'سردار کوهستان',
+          type: 'series',
+          genre: 'تاریخی',
+          genres: ['تاریخی', 'ماجراجویی'],
+          year: '۱۴۰۳',
+          duration: '۱ فصل • ۱۲ قسمت',
+          rating: '۸.۹',
+          exclusive: true,
+          iranian: true,
+          director: 'داوود میرباقری',
+          cast: 'مهدی سلطانی، حسن پورشیرازی، هنگامه قاضیانی',
+          country: 'ایران',
+          age: '+۱۴',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p23/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b23/1440/760',
+          description: 'روایتی پرکشش از ایستادگی مردمان کوهستان زاگرس در برابر یورش‌های تاریخی و تلاش برای پاسداری از فرهنگ و سرزمین خود.',
+          sections: ['exclusiveSeries', 'iranianSeries', 'newestSeries'],
+          episodes: ['قسمت ۱: دژ سنگین', 'قسمت ۲: پیمان قبایل', 'قسمت ۳: سپیده‌دم']
+        },
+        {
+          id: 24,
+          title: 'معادله گمشده',
+          type: 'movie',
+          genre: 'معمایی',
+          genres: ['معمایی', 'درام'],
+          year: '۱۴۰۳',
+          duration: '۱ ساعت و ۵۹ دقیقه',
+          rating: '۸.۷',
+          exclusive: true,
+          iranian: false,
+          director: 'کریستوفر نولان',
+          cast: 'کیلین مورفی، امیلی بلانت، بندیکت کامبربچ',
+          country: 'انگلستان / آمریکا',
+          age: '+۱۳',
+          quality: '۴K Ultra HD',
+          poster: 'https://picsum.photos/seed/filito_p24/480/720',
+          backdrop: 'https://picsum.photos/seed/filito_b24/1440/760',
+          description: 'ریاضی‌دانی نابغه هنگام بررسی رمزنگاری‌های جنگ سرد، به الگویی ریاضی دست می‌یابد که حوادث آینده را پیش‌بینی می‌کند.',
+          sections: ['exclusiveMovies', 'newestMovies', 'specialPicks']
+        }
+      ];
+
+      /* ================= STATE & PERSISTENCE ================= */
+      const STORAGE_KEY = 'filito_user_prefs_v1';
+      let state = {
+        heroIndex: 0,
+        activeGenre: null,
+        activeTypeFilter: 'all',
+        watchlist: [1, 4, 5],
+        autoSlider: true,
+        defaultSubtitle: true,
+        currentDetailId: null,
+        playerPlaying: false,
+        playerProgress: 18,
+        playerQualityIdx: 0,
+        playerSubtitleOn: true
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.watchlist)) {
+          state.watchlist = saved.watchlist;
+          if (typeof saved.autoSlider === 'boolean') state.autoSlider = saved.autoSlider;
+          if (typeof saved.defaultSubtitle === 'boolean') state.defaultSubtitle = saved.defaultSubtitle;
+        }
+      } catch (e) { /* safe fallback if storage restricted */ }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            watchlist: state.watchlist,
+            autoSlider: state.autoSlider,
+            defaultSubtitle: state.defaultSubtitle
+          }));
+        } catch (e) { /* ignore */ }
+        updateWatchlistDot();
+      }
+
+      /* ================= HELPERS ================= */
+      function normalizeFa(text) {
+        return String(text || '')
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/ۀ/g, 'ه')
+          .replace(/\u200c/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      const toPersianDigits = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      }
+
+      function attachImageFallback(imgEl, item, isWide) {
+        imgEl.addEventListener('error', function handleErr() {
+          imgEl.removeEventListener('error', handleErr);
+          imgEl.src = buildFallbackSvg(item, isWide);
+        });
+      }
+
+      function getGenreIconSvg(type) {
+        const icons = {
+          bolt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+          smile: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+          mask: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v6a8 8 0 0 1-16 0V5z"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/></svg>',
+          heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+          moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
+          search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+          home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+          spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+          crown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 18 2-10 5 4 3-7 3 7 5-4 2 10H2z"/></svg>',
+          compass: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>'
+        };
+        return icons[type] || icons.spark;
+      }
+
+      /* ================= RENDER MOVIE CARD ================= */
+      function createMovieCard(item, options = {}) {
+        const isLandscape = Boolean(options.landscape);
+        const card = document.createElement('article');
+        card.className = 'movie-card' + (isLandscape ? ' landscape' : '');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${item.title} - ${item.genre} - ${item.year}`);
+
+        const posterWrap = document.createElement('div');
+        posterWrap.className = 'poster-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'poster-img';
+        img.src = isLandscape ? item.backdrop : item.poster;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        attachImageFallback(img, item, isLandscape);
+        posterWrap.appendChild(img);
+
+        const grad = document.createElement('div');
+        grad.className = 'poster-gradient';
+        posterWrap.appendChild(grad);
+
+        if (item.exclusive) {
+          const badge = document.createElement('span');
+          badge.className = 'card-badge-exclusive';
+          badge.textContent = 'اختصاصی فیلیتو';
+          posterWrap.appendChild(badge);
+        }
+
+        const rating = document.createElement('span');
+        rating.className = 'card-rating-pill';
+        rating.innerHTML = `★ ${item.rating}`;
+        posterWrap.appendChild(rating);
+
+        const playHover = document.createElement('div');
+        playHover.className = 'card-play-hover';
+        playHover.innerHTML = `<span class="card-play-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg></span>`;
+        posterWrap.appendChild(playHover);
+
+        const info = document.createElement('div');
+        info.className = 'card-info';
+        info.innerHTML = `
+          <h3 class="card-title">${item.title}</h3>
+          <div class="card-meta">
+            <span class="card-genre">${item.genre} • ${item.type === 'series' ? 'سریال' : 'فیلم'}</span>
+            <span class="card-year">${item.year}</span>
+          </div>
+        `;
+
+        card.appendChild(posterWrap);
+        card.appendChild(info);
+
+        const openFn = () => openDetailsModal(item.id);
+        card.addEventListener('click', openFn);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openFn();
+          }
+        });
+
+        return card;
+      }
+
+      /* ================= HERO SLIDER ================= */
+      const heroItems = CATALOG.filter(i => i.sections.includes('hero'));
+      let heroTimer = null;
+
+      function renderHeroSlider() {
+        const slidesEl = document.getElementById('heroSlides');
+        const dotsEl = document.getElementById('heroDots');
+        slidesEl.innerHTML = '';
+        dotsEl.innerHTML = '';
+
+        heroItems.forEach((item, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'hero-slide' + (idx === 0 ? ' active' : '');
+
+          const img = document.createElement('img');
+          img.className = 'hero-bg-img';
+          img.src = item.backdrop;
+          img.alt = item.title;
+          if (idx > 0) img.loading = 'lazy';
+          attachImageFallback(img, item, true);
+          slide.appendChild(img);
+
+          const overlay = document.createElement('div');
+          overlay.className = 'hero-overlay';
+          slide.appendChild(overlay);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'container hero-content-wrap';
+          wrap.innerHTML = `
+            <div class="hero-content">
+              <div class="hero-badges">
+                ${item.exclusive ? '<span class="badge-exclusive">اختصاصی فیلیتو</span>' : ''}
+                <span class="badge-meta">${item.type === 'series' ? 'سریال' : 'فیلم سینمایی'}</span>
+                <span class="badge-meta">${item.genre}</span>
+                <span class="badge-meta">${item.year}</span>
+                <span class="badge-meta" style="color:var(--accent);">★ ${item.rating}</span>
+              </div>
+              <h1 class="hero-title">${item.title}</h1>
+              <p class="hero-desc">${item.description}</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-hero-watch="${item.id}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span>مشاهده فیلم</span>
+                </button>
+                <button type="button" class="btn-secondary" data-hero-info="${item.id}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <span>اطلاعات بیشتر</span>
+                </button>
+              </div>
+            </div>
+          `;
+          slide.appendChild(wrap);
+          slidesEl.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'hero-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `اسلاید ${toPersianDigits(idx + 1)}`);
+          dot.addEventListener('click', () => {
+            goToHeroSlide(idx);
+            restartHeroAutoplay();
+          });
+          dotsEl.appendChild(dot);
+        });
+
+        slidesEl.addEventListener('click', (e) => {
+          const watchBtn = e.target.closest('[data-hero-watch]');
+          const infoBtn = e.target.closest('[data-hero-info]');
+          if (watchBtn) openPlayerModal(Number(watchBtn.dataset.heroWatch));
+          if (infoBtn) openDetailsModal(Number(infoBtn.dataset.heroInfo));
+        });
+      }
+
+      function goToHeroSlide(newIdx) {
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+        if (!slides.length) return;
+        state.heroIndex = (newIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === state.heroIndex));
+        dots.forEach((d, i) => d.classList.toggle('active', i === state.heroIndex));
+      }
+
+      function restartHeroAutoplay() {
+        clearInterval(heroTimer);
+        if (!state.autoSlider) return;
+        heroTimer = setInterval(() => goToHeroSlide(state.heroIndex + 1), 6000);
+      }
+
+      /* Touch Swipe for Hero Slider */
+      let touchStartX = 0;
+      const heroSectionEl = document.getElementById('heroSection');
+      heroSectionEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      heroSectionEl.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          // RTL: swipe right -> next, swipe left -> prev
+          goToHeroSlide(diff > 0 ? state.heroIndex + 1 : state.heroIndex - 1);
+          restartHeroAutoplay();
+        }
+      }, { passive: true });
+
+      document.getElementById('heroPrevBtn').addEventListener('click', () => {
+        goToHeroSlide(state.heroIndex - 1);
+        restartHeroAutoplay();
+      });
+      document.getElementById('heroNextBtn').addEventListener('click', () => {
+        goToHeroSlide(state.heroIndex + 1);
+        restartHeroAutoplay();
+      });
+      heroSectionEl.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroSectionEl.addEventListener('mouseleave', restartHeroAutoplay);
+
+      /* ================= POPULATE HOMEPAGE SECTIONS ================= */
+      function populateTracks() {
+        const map = [
+          { trackId: 'track-featured', key: 'featured', landscape: false },
+          { trackId: 'track-popular-series', key: 'popularSeries', landscape: true },
+          { trackId: 'track-special-picks', key: 'specialPicks', landscape: false },
+          { trackId: 'track-iranian-series', key: 'iranianSeries', landscape: false },
+          { trackId: 'track-exclusive-series', key: 'exclusiveSeries', landscape: false },
+          { trackId: 'track-exclusive-movies', key: 'exclusiveMovies', landscape: false },
+          { trackId: 'track-newest-movies', key: 'newestMovies', landscape: false },
+          { trackId: 'track-newest-series', key: 'newestSeries', landscape: false }
+        ];
+
+        map.forEach(({ trackId, key, landscape }) => {
+          const track = document.getElementById(trackId);
+          track.innerHTML = '';
+          const items = CATALOG.filter(m => m.sections.includes(key));
+          items.forEach(item => track.appendChild(createMovieCard(item, { landscape })));
+        });
+      }
+
+      /* Carousel Arrow Navigation (RTL-aware) */
+      document.querySelectorAll('.carousel-arrow').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const track = document.getElementById(btn.dataset.scroll);
+          if (!track) return;
+          const step = Math.max(track.clientWidth * 0.72, 280);
+          // In RTL, scrolling forward ("next") moves negative X in standard browsers
+          const dir = btn.dataset.dir === 'next' ? -step : step;
+          track.scrollBy({ left: dir, behavior: 'smooth' });
+        });
+      });
+
+      /* ================= GENRES & CATEGORY FILTERING ================= */
+      function renderGenresUi() {
+        const genresGrid = document.getElementById('genresGrid');
+        const dropdownList = document.getElementById('dropdownGenreList');
+        const mobileList = document.getElementById('mobileDrawerGenreList');
+
+        genresGrid.innerHTML = '';
+        dropdownList.innerHTML = '';
+        mobileList.innerHTML = '';
+
+        GENRES.forEach(g => {
+          const count = CATALOG.filter(m => m.genres.includes(g.name) || m.genre === g.name).length;
+
+          // Homepage Genre Card
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'genre-card';
+          card.dataset.genre = g.name;
+          card.innerHTML = `
+            <div>
+              <div class="genre-card-title">${g.name}</div>
+              <div class="genre-card-count">${toPersianDigits(count)} فیلم و سریال</div>
+            </div>
+            <div class="genre-card-icon">${getGenreIconSvg(g.icon)}</div>
+          `;
+          card.addEventListener('click', () => applyCategoryFilter(g.name, 'all'));
+          genresGrid.appendChild(card);
+
+          // Desktop Dropdown Item
+          const dropBtn = document.createElement('button');
+          dropBtn.type = 'button';
+          dropBtn.className = 'dropdown-item';
+          dropBtn.dataset.genre = g.name;
+          dropBtn.innerHTML = `<span>${g.name}</span><span style="color:var(--text-muted);font-size:0.76rem;">${toPersianDigits(count)}</span>`;
+          dropBtn.addEventListener('click', () => {
+            closeDropdowns();
+            applyCategoryFilter(g.name, 'all');
+          });
+          dropdownList.appendChild(dropBtn);
+
+          // Mobile Drawer Item
+          const mobBtn = document.createElement('button');
+          mobBtn.type = 'button';
+          mobBtn.className = 'dropdown-item';
+          mobBtn.innerHTML = `<span>${g.name}</span><span style="color:var(--accent);font-size:0.78rem;">${toPersianDigits(count)}</span>`;
+          mobBtn.addEventListener('click', () => {
+            closeMobileDrawer();
+            applyCategoryFilter(g.name, 'all');
+          });
+          mobileList.appendChild(mobBtn);
+        });
+      }
+
+      function applyCategoryFilter(genreName, typeFilter) {
+        state.activeGenre = genreName;
+        state.activeTypeFilter = typeFilter || 'all';
+
+        const filteredSection = document.getElementById('filteredSection');
+        const homeSections = document.getElementById('homeSections');
+        const heroEl = document.getElementById('heroSection');
+        const heading = document.getElementById('filteredHeading');
+        const subheading = document.getElementById('filteredSubheading');
+        const grid = document.getElementById('filteredGrid');
+
+        heroEl.style.display = 'none';
+        homeSections.style.display = 'none';
+        filteredSection.classList.add('visible');
+
+        const matches = CATALOG.filter(item => {
+          const genreOk = !genreName || genreName === 'all' || item.genres.includes(genreName) || item.genre === genreName;
+          const typeOk = state.activeTypeFilter === 'all' || item.type === state.activeTypeFilter;
+          return genreOk && typeOk;
+        });
+
+        const label = genreName && genreName !== 'all' ? `ژانر: ${genreName}` : (state.activeTypeFilter === 'series' ? 'همه سریال‌ها' : 'همه فیلم‌ها');
+        heading.textContent = label;
+        subheading.textContent = `${toPersianDigits(matches.length)} عنوان یافت شد`;
+
+        document.querySelectorAll('.type-pill[data-type]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.type === state.activeTypeFilter);
+        });
+        document.querySelectorAll('.genre-card').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.genre === genreName);
+        });
+
+        grid.innerHTML = '';
+        if (matches.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state-box" style="grid-column:1/-1;">
+              <h3>موردی در این ترکیب فیلتر یافت نشد</h3>
+              <p>فیلتر نوع محتوا را تغییر دهید یا به همه محتواها بازگردید.</p>
+            </div>
+          `;
+        } else {
+          matches.forEach(item => grid.appendChild(createMovieCard(item)));
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function resetToHome() {
+        state.activeGenre = null;
+        state.activeTypeFilter = 'all';
+        document.getElementById('filteredSection').classList.remove('visible');
+        document.getElementById('heroSection').style.display = '';
+        document.getElementById('homeSections').style.display = '';
+        document.querySelectorAll('.genre-card, .dropdown-item').forEach(el => el.classList.remove('active'));
+        setActiveNav('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.type-pill[data-type]').forEach(pill => {
+        pill.addEventListener('click', () => {
+          applyCategoryFilter(state.activeGenre || 'all', pill.dataset.type);
+        });
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', resetToHome);
+      document.getElementById('navHomeBtn').addEventListener('click', resetToHome);
+      document.getElementById('brandLogoBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        resetToHome();
+      });
+      document.getElementById('navSeriesShortcut').addEventListener('click', () => {
+        setActiveNav('series');
+        applyCategoryFilter('all', 'series');
+      });
+      document.getElementById('navMoviesShortcut').addEventListener('click', () => {
+        setActiveNav('movies');
+        applyCategoryFilter('all', 'movie');
+      });
+
+      function setActiveNav(key) {
+        document.getElementById('navHomeBtn').classList.toggle('active', key === 'home');
+        document.getElementById('navSeriesShortcut').classList.toggle('active', key === 'series');
+        document.getElementById('navMoviesShortcut').classList.toggle('active', key === 'movies');
+        document.getElementById('mobileNavHome').classList.toggle('active', key === 'home');
+      }
+
+      /* Dropdown & Mobile Drawer Controls */
+      const categoriesDropdown = document.getElementById('categoriesDropdown');
+      const navCategoriesBtn = document.getElementById('navCategoriesBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function closeDropdowns() {
+        categoriesDropdown.classList.remove('open');
+        navCategoriesBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function closeMobileDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        document.getElementById('mobileCategoriesToggle').setAttribute('aria-expanded', 'false');
+      }
+
+      navCategoriesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = categoriesDropdown.classList.toggle('open');
+        navCategoriesBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.categories-wrapper')) closeDropdowns();
+      });
+
+      document.getElementById('mobileCategoriesToggle').addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+      document.getElementById('closeMobileDrawerBtn').addEventListener('click', closeMobileDrawer);
+
+      /* ================= SEARCH SYSTEM ================= */
+      const searchPanel = document.getElementById('searchPanel');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchResultsContainer = document.getElementById('searchResultsContainer');
+      const searchResultsHeading = document.getElementById('searchResultsHeading');
+      const SUGGESTIONS = ['سایه‌بان تهران', 'اکشن', 'کمدی', 'معمایی', 'شب‌های شیراز', 'علمی تخیلی', 'تاریخی'];
+
+      function renderSearchSuggestions() {
+        const wrap = document.getElementById('searchSuggestionChips');
+        wrap.innerHTML = '';
+        SUGGESTIONS.forEach(term => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-chip';
+          btn.textContent = term;
+          btn.addEventListener('click', () => {
+            searchInput.value = term;
+            runSearch(term);
+            searchInput.focus();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function runSearch(rawQuery) {
+        const q = normalizeFa(rawQuery);
+        clearSearchBtn.classList.toggle('visible', q.length > 0);
+
+        const list = q.length === 0
+          ? CATALOG.slice(0, 8)
+          : CATALOG.filter(item => {
+              const haystack = normalizeFa(
+                `${item.title} ${item.genre} ${item.genres.join(' ')} ${item.director} ${item.cast}`
+              );
+              return haystack.includes(q);
+            });
+
+        searchResultsHeading.textContent = q.length === 0
+          ? 'پیشنهادهای محبوب فیلیتو'
+          : `نتایج جستجو (${toPersianDigits(list.length)} مورد)`;
+
+        searchResultsContainer.innerHTML = '';
+        if (list.length === 0) {
+          searchResultsContainer.innerHTML = `
+            <div class="empty-state-box">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 9.5h5"/></svg>
+              <h3>موردی یافت نشد</h3>
+              <p>فیلم یا سریالی با عبارت «${rawQuery}» پیدا نشد. عبارت دیگری را امتحان کنید.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'search-results-grid';
+        list.forEach(item => {
+          const card = createMovieCard(item);
+          card.addEventListener('click', closeSearchPanel, { capture: true });
+          grid.appendChild(card);
+        });
+        searchResultsContainer.appendChild(grid);
+      }
+
+      function openSearchPanel() {
+        closeMobileDrawer();
+        closeDropdowns();
+        searchPanel.classList.add('open');
+        runSearch(searchInput.value);
+        setTimeout(() => searchInput.focus(), 60);
+      }
+
+      function closeSearchPanel() {
+        searchPanel.classList.remove('open');
+      }
+
+      document.getElementById('openSearchBtn').addEventListener('click', openSearchPanel);
+      document.getElementById('closeSearchBtn').addEventListener('click', closeSearchPanel);
+      searchInput.addEventListener('input', (e) => runSearch(e.target.value));
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        runSearch('');
+        searchInput.focus();
+      });
+
+      /* ================= MOVIE DETAILS MODAL ================= */
+      const detailsModal = document.getElementById('detailsModal');
+      const detailExtraPanel = document.getElementById('detailExtraPanel');
+      const detailMoreInfoBtn = document.getElementById('detailMoreInfoBtn');
+
+      function openDetailsModal(id) {
+        const item = CATALOG.find(m => m.id === id);
+        if (!item) return;
+        state.currentDetailId = id;
+
+        const backdropImg = document.getElementById('detailBackdropImg');
+        backdropImg.src = item.backdrop;
+        backdropImg.alt = item.title;
+        attachImageFallback(backdropImg, item, true);
+
+        const posterImg = document.getElementById('detailPosterImg');
+        posterImg.src = item.poster;
+        posterImg.alt = item.title;
+        attachImageFallback(posterImg, item, false);
+
+        document.getElementById('detailExclusiveWrap').innerHTML = item.exclusive
+          ? '<span class="badge-exclusive">اختصاصی فیلیتو</span>'
+          : '';
+        document.getElementById('detailTitle').textContent = item.title;
+
+        document.getElementById('detailMetaPills').innerHTML = `
+          <span class="meta-pill gold">★ ${item.rating}</span>
+          <span class="meta-pill">${item.year}</span>
+          <span class="meta-pill">${item.genres.join(' / ')}</span>
+          <span class="meta-pill">${item.duration}</span>
+        `;
+
+        document.getElementById('detailDesc').textContent = item.description;
+
+        // Reset extra info panel
+        detailExtraPanel.classList.remove('open');
+        detailMoreInfoBtn.setAttribute('aria-expanded', 'false');
+
+        document.getElementById('detailExtraGrid').innerHTML = `
+          <div class="extra-info-item"><span>کارگردان:</span><strong>${item.director}</strong></div>
+          <div class="extra-info-item"><span>بازیگران:</span><strong>${item.cast}</strong></div>
+          <div class="extra-info-item"><span>محصول:</span><strong>${item.country}</strong></div>
+          <div class="extra-info-item"><span>کیفیت و رده سنی:</span><strong>${item.quality} • ${item.age}</strong></div>
+        `;
+
+        const epList = document.getElementById('detailEpisodesList');
+        if (item.episodes && item.episodes.length) {
+          epList.innerHTML = `<div style="font-weight:700; color:var(--accent); margin-top:6px;">قسمت‌های منتخب:</div>` +
+            item.episodes.map(ep => `
+              <button type="button" class="episode-row" data-play-ep="${item.id}">
+                <span>${ep}</span>
+                <span style="color:var(--accent); font-weight:700;">پخش ▶</span>
+              </button>
+            `).join('');
+          epList.querySelectorAll('[data-play-ep]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              closeDetailsModal();
+              openPlayerModal(item.id, btn.querySelector('span').textContent);
+            });
+          });
+        } else {
+          epList.innerHTML = '';
+        }
+
+        updateBookmarkButton();
+        detailsModal.classList.add('open');
+      }
+
+      function closeDetailsModal() {
+        detailsModal.classList.remove('open');
+      }
+
+      function updateBookmarkButton() {
+        const inList = state.watchlist.includes(state.currentDetailId);
+        document.getElementById('detailBookmarkText').textContent = inList
+          ? 'حذف از لیست تماشا'
+          : 'افزودن به لیست تماشا';
+      }
+
+      detailMoreInfoBtn.addEventListener('click', () => {
+        const open = detailExtraPanel.classList.toggle('open');
+        detailMoreInfoBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      document.getElementById('detailBookmarkBtn').addEventListener('click', () => {
+        if (!state.currentDetailId) return;
+        const idx = state.watchlist.indexOf(state.currentDetailId);
+        if (idx >= 0) {
+          state.watchlist.splice(idx, 1);
+          showToast('از لیست تماشای شما حذف شد');
+        } else {
+          state.watchlist.push(state.currentDetailId);
+          showToast('به لیست تماشای شما اضافه شد');
+        }
+        persistState();
+        updateBookmarkButton();
+      });
+
+      document.getElementById('detailWatchBtn').addEventListener('click', () => {
+        if (!state.currentDetailId) return;
+        closeDetailsModal();
+        openPlayerModal(state.currentDetailId);
+      });
+
+      document.getElementById('closeDetailsModalBtn').addEventListener('click', closeDetailsModal);
+      document.getElementById('detailCloseTextBtn').addEventListener('click', closeDetailsModal);
+      detailsModal.addEventListener('click', (e) => {
+        if (e.target === detailsModal) closeDetailsModal();
+      });
+
+      /* ================= DEMO PLAYER MODAL ================= */
+      const playerModal = document.getElementById('playerModal');
+      const QUALITIES = ['۱۰۸۰p', '۷۲۰p', '۴۸۰p'];
+      let playerSimTimer = null;
+
+      function openPlayerModal(id, episodeTitle) {
+        const item = CATALOG.find(m => m.id === id);
+        if (!item) return;
+
+        const stageImg = document.getElementById('playerStageImg');
+        stageImg.src = item.backdrop;
+        stageImg.alt = item.title;
+        attachImageFallback(stageImg, item, true);
+
+        document.getElementById('playerModalTitle').textContent = episodeTitle ? `${item.title} — ${episodeTitle}` : item.title;
+        state.playerPlaying = false;
+        state.playerProgress = 12;
+        state.playerSubtitleOn = state.defaultSubtitle;
+        updatePlayerUi();
+        playerModal.classList.add('open');
+      }
+
+      function updatePlayerUi() {
+        const icon = document.getElementById('playerPlayIcon');
+        const status = document.getElementById('playerStatusText');
+        const fill = document.getElementById('playerProgressFill');
+        const subBtn = document.getElementById('playerSubtitleBtn');
+        const qualBtn = document.getElementById('playerQualityBtn');
+
+        fill.style.width = `${state.playerProgress}%`;
+        qualBtn.textContent = `کیفیت: ${QUALITIES[state.playerQualityIdx]}`;
+        subBtn.textContent = `زیرنویس فارسی: ${state.playerSubtitleOn ? 'روشن' : 'خاموش'}`;
+        subBtn.classList.toggle('active', state.playerSubtitleOn);
+
+        if (state.playerPlaying) {
+          icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+          status.textContent = 'در حال پخش شبیه‌سازی‌شده • کیفیت بالا';
+        } else {
+          icon.innerHTML = '<polygon points="7,4 20,12 7,20"/>';
+          status.textContent = 'برای شروع پخش نمایشی روی دکمه پخش کلیک کنید';
+        }
+
+        const totalSec = Math.round((state.playerProgress / 100) * 6840);
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        document.getElementById('playerTimeDisplay').textContent = `${toPersianDigits(mins)}:${toPersianDigits(secs)} / ۱۱۴:۰۰`;
+      }
+
+      function closePlayerModal() {
+        clearInterval(playerSimTimer);
+        state.playerPlaying = false;
+        playerModal.classList.remove('open');
+      }
+
+      document.getElementById('playerTogglePlayBtn').addEventListener('click', () => {
+        state.playerPlaying = !state.playerPlaying;
+        clearInterval(playerSimTimer);
+        if (state.playerPlaying) {
+          playerSimTimer = setInterval(() => {
+            state.playerProgress = state.playerProgress >= 100 ? 0 : state.playerProgress + 1;
+            updatePlayerUi();
+          }, 800);
+        }
+        updatePlayerUi();
+      });
+
+      document.getElementById('playerProgressTrack').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (rect.right - e.clientX) / rect.width));
+        state.playerProgress = Math.round(ratio * 100);
+        updatePlayerUi();
+      });
+
+      document.getElementById('playerQualityBtn').addEventListener('click', () => {
+        state.playerQualityIdx = (state.playerQualityIdx + 1) % QUALITIES.length;
+        updatePlayerUi();
+        showToast(`کیفیت پخش روی ${QUALITIES[state.playerQualityIdx]} تنظیم شد`);
+      });
+
+      document.getElementById('playerSubtitleBtn').addEventListener('click', () => {
+        state.playerSubtitleOn = !state.playerSubtitleOn;
+        updatePlayerUi();
+      });
+
+      document.getElementById('closePlayerModalBtn').addEventListener('click', closePlayerModal);
+      playerModal.addEventListener('click', (e) => {
+        if (e.target === playerModal) closePlayerModal();
+      });
+
+      /* ================= PROFILE MODAL ================= */
+      const profileModal = document.getElementById('profileModal');
+
+      function updateWatchlistDot() {
+        const dot = document.getElementById('watchlistHeaderDot');
+        dot.classList.toggle('visible', state.watchlist.length > 0);
+      }
+
+      function renderProfileModal() {
+        const container = document.getElementById('profileWatchlistContainer');
+        container.innerHTML = '';
+
+        const savedItems = CATALOG.filter(m => state.watchlist.includes(m.id));
+        if (savedItems.length === 0) {
+          container.innerHTML = `<div style="padding:14px; border-radius:8px; background:var(--bg-card); color:var(--text-secondary); font-size:0.86rem;">هنوز فیلم یا سریالی به لیست تماشا اضافه نکرده‌اید.</div>`;
+        } else {
+          savedItems.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'watchlist-mini-item';
+
+            const right = document.createElement('div');
+            right.className = 'watchlist-item-right';
+            const thumb = document.createElement('img');
+            thumb.className = 'watchlist-thumb';
+            thumb.src = item.poster;
+            thumb.alt = item.title;
+            attachImageFallback(thumb, item, false);
+            right.appendChild(thumb);
+
+            const txt = document.createElement('div');
+            txt.innerHTML = `<div style="font-weight:700; font-size:0.9rem;">${item.title}</div><div style="font-size:0.76rem; color:var(--text-secondary);">${item.genre} • ${item.year}</div>`;
+            right.appendChild(txt);
+            right.addEventListener('click', () => {
+              closeProfileModal();
+              openDetailsModal(item.id);
+            });
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'type-pill';
+            removeBtn.textContent = 'حذف';
+            removeBtn.addEventListener('click', () => {
+              state.watchlist = state.watchlist.filter(id => id !== item.id);
+              persistState();
+              renderProfileModal();
+              showToast(`«${item.title}» از لیست حذف شد`);
+            });
+
+            row.appendChild(right);
+            row.appendChild(removeBtn);
+            container.appendChild(row);
+          });
+        }
+
+        const autoBtn = document.getElementById('toggleAutoSliderBtn');
+        autoBtn.classList.toggle('on', state.autoSlider);
+        autoBtn.setAttribute('aria-pressed', String(state.autoSlider));
+
+        const subBtn = document.getElementById('toggleDefaultSubBtn');
+        subBtn.classList.toggle('on', state.defaultSubtitle);
+        subBtn.setAttribute('aria-pressed', String(state.defaultSubtitle));
+      }
+
+      function openProfileModal() {
+        closeMobileDrawer();
+        closeDropdowns();
+        renderProfileModal();
+        profileModal.classList.add('open');
+      }
+
+      function closeProfileModal() {
+        profileModal.classList.remove('open');
+      }
+
+      document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+      document.getElementById('closeProfileModalBtn').addEventListener('click', closeProfileModal);
+      document.getElementById('closeProfileFooterBtn').addEventListener('click', closeProfileModal);
+      profileModal.addEventListener('click', (e) => {
+        if (e.target === profileModal) closeProfileModal();
+      });
+
+      document.getElementById('toggleAutoSliderBtn').addEventListener('click', () => {
+        state.autoSlider = !state.autoSlider;
+        persistState();
+        renderProfileModal();
+        restartHeroAutoplay();
+      });
+
+      document.getElementById('toggleDefaultSubBtn').addEventListener('click', () => {
+        state.defaultSubtitle = !state.defaultSubtitle;
+        persistState();
+        renderProfileModal();
+      });
+
+      /* ================= FOOTER INFO MODAL & SOCIALS ================= */
+      const infoModal = document.getElementById('infoModal');
+      const INFO_COPY = {
+        about: {
+          title: 'درباره فیلیتو (FILITO)',
+          body: 'فیلیتو یک سرویس مدرن تماشای آنلاین فیلم و سریال به زبان فارسی است که با تمرکز بر تجربه کاربری سینمایی، کیفیت تصویر بالا و دسته‌بندی هوشمند ژانرها طراحی شده است. این صفحه نسخه نمایشی کامل رابط کاربری فیلیتو است.'
+        },
+        contact: {
+          title: 'تماس با ما',
+          body: 'برای ارتباط با تیم پشتیبانی نمایشی فیلیتو می‌توانید از طریق نشانی ایمیل support@filito.example و یا بخش تیکت پشتیبانی اقدام نمایید. ساعات پاسخگویی: همه‌روزه از ساعت ۹ صبح تا ۲۱ شب.'
+        },
+        support: {
+          title: 'مرکز پشتیبانی فیلیتو',
+          body: '• راهنمای تنظیم کیفیت پخش روی گوشی‌های اندروید و مرورگرها<br>• پاسخ به پرسش‌های متداول اشتراک نمایشی<br>• راهنمای استفاده از لیست تماشا و جستجوی پیشرفته فارسی'
+        },
+        terms: {
+          title: 'قوانین و مقررات',
+          body: 'استفاده از محتوای پلتفرم فیلیتو تابع قوانین حقوق مالکیت معنوی و شرایط استفاده شخصی و غیرتجاری است. داده‌های ذخیره‌شده در لیست تماشا صرفاً در حافظه محلی مرورگر شما نگهداری می‌شوند.'
+        }
+      };
+
+      document.querySelectorAll('[data-info]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = INFO_COPY[btn.dataset.info];
+          if (!item) return;
+          document.getElementById('infoModalTitle').textContent = item.title;
+          document.getElementById('infoModalContent').innerHTML = item.body;
+          infoModal.classList.add('open');
+        });
+      });
+
+      function closeInfoModal() {
+        infoModal.classList.remove('open');
+      }
+      document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+      document.getElementById('closeInfoFooterBtn').addEventListener('click', closeInfoModal);
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) closeInfoModal();
+      });
+
+      document.querySelectorAll('[data-social]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showToast(`صفحه رسمی فیلیتو در ${btn.dataset.social} (نسخه نمایشی)`);
+        });
+      });
+
+      /* ================= MOBILE BOTTOM NAVIGATION ================= */
+      document.getElementById('mobileNavHome').addEventListener('click', () => {
+        closeMobileDrawer();
+        resetToHome();
+      });
+      document.getElementById('mobileNavCategories').addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      });
+      document.getElementById('mobileNavSearch').addEventListener('click', openSearchPanel);
+      document.getElementById('mobileNavProfile').addEventListener('click', openProfileModal);
+
+      /* ================= SCROLL & KEYBOARD ACCESSIBILITY ================= */
+      window.addEventListener('scroll', () => {
+        document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailsModal();
+          closePlayerModal();
+          closeProfileModal();
+          closeInfoModal();
+          closeSearchPanel();
+          closeDropdowns();
+          closeMobileDrawer();
+        } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          openSearchPanel();
+        }
+      });
+
+      /* ================= INITIALIZE ================= */
+      renderHeroSlider();
+      populateTracks();
+      renderGenresUi();
+      renderSearchSuggestions();
+      updateWatchlistDot();
+      restartHeroAutoplay();
+
+      /* Expose clean bridge for Android BackHandler if hosted in WebView */
+      window.__filitoHandleBack = function () {
+        if (playerModal.classList.contains('open')) { closePlayerModal(); return true; }
+        if (detailsModal.classList.contains('open')) { closeDetailsModal(); return true; }
+        if (profileModal.classList.contains('open')) { closeProfileModal(); return true; }
+        if (infoModal.classList.contains('open')) { closeInfoModal(); return true; }
+        if (searchPanel.classList.contains('open')) { closeSearchPanel(); return true; }
+        if (mobileDrawer.classList.contains('open')) { closeMobileDrawer(); return true; }
+        if (document.getElementById('filteredSection').classList.contains('visible')) { resetToHome(); return true; }
+        return false;
+      };
+    })();
+  </script>
+</body>
+</html>

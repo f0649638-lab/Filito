@@ -1,0 +1,6 @@
+{
+  "name": "فیلیتو",
+  "description": "پلتفرم مدرن و سینمایی تماشای آنلاین فیلم و سریال فیلیتو (FILITO)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
